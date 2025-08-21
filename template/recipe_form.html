@@ -1,0 +1,40 @@
+{%extends 'base.html'%}
+{%block title%}
+Form
+{%endblock title%}
+{%block body%}
+{% if error %}
+<div class="alert alert-danger" role="alert">
+    A simple danger alert—check it out!
+  </div>
+{% endif %}
+<form action="{% url 'recipe_create' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="receipeImage" class="form-label">Receipe Image</label>
+        <input type="file" name="receipe_image" class="form-control" id="receipeImage">
+    </div>
+    <div class="mb-3">
+        <label for="receipeName" class="form-label">Receipe Name</label>
+        <input type="text" name="receipe_name" class="form-control" id="receipeName">
+    </div>
+    <div class="mb-3">
+        <label for="receipeCategory" class="form-label">Receipe Category</label>
+        <input type="text" name="receipe_category" class="form-control" id="receipeCategory">
+    </div>
+    <div class="form-floating">
+        <textarea class="form-control" name="receipe_description" placeholder="Leave a description here" id="floatingTextarea"></textarea>
+        <label for="floatingTextarea">Receipe Description</label>
+    </div>
+    <div class="form-floating">
+        <textarea class="form-control" name="receipe_process" placeholder="Leave a process here" id="floatingTextarea2"></textarea>
+        <label for="floatingTextarea2">Receipe Process</label>
+    </div>
+    <div class="form-floating">
+        <textarea class="form-control" name="receipe_ingredients" placeholder="Leave ingredients here" id="floatingTextarea3"></textarea>
+        <label for="floatingTextarea3">Receipe Ingredients</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button><a href="{% url 'recipe_list' %}" class="btn btn-light btn-sm rounded-1">Cancel</a>
+</form>
+
+{% endblock body %}
